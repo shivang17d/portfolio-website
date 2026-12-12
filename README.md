@@ -1,36 +1,91 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Shivang Gupta — Linktree Portfolio
+
+A modern, Gen-Z Bento-style Linktree portfolio built with **Next.js 16** (App Router), **React 19**, **TypeScript**, and **Tailwind CSS v4**. All profile details, bio, avatar, and social links are driven from a single separate JSON file (`public/data/links.json`).
+
+## Features
+
+- **JSON-Driven Content:** Update profile info, bio, avatar path, default theme, and all social URLs in [`public/data/links.json`](public/data/links.json) without touching application code (SSR initial fallback + live client fetch).
+- **8 Social & Contact Cards:** Strictly includes **Instagram**, **YouTube**, **X**, **LinkedIn**, **Spotify** (with animated equalizer bars), **GitHub**, **WhatsApp**, and **Message Me** in a balanced 2-column Bento layout.
+- **3D Tactile UI:** Spatial perspective card tilt (`Tilt3DCard`) with `preserve-3d` depth layers, modern 3D sculpted headings, permanent platform-tinted borders/accents, and native touch feedback on mobile/iOS.
+- **Organic Blob Profile Photo:** Custom SVG rounded blob mask with a circular profile photo favicon (`src/app/icon.png` & `src/app/apple-icon.png`).
+- **Light & Dark Mode:** Dedicated Sun (Light) and Moon (Dark `#1d1d1d`) buttons with `localStorage` persistence and zero-flash initialization (defaults to Light mode).
+
+## Tech Stack
+
+- **Framework:** Next.js 16.5 (App Router, Turbopack, Cache Components)
+- **UI & Styling:** React 19, Tailwind CSS v4, TypeScript
+- **Fonts:** `Bricolage Grotesque`, `Space Grotesk`, and `JetBrains Mono` via `next/font/google`
+
+## Project Structure
+
+```text
+├── public/
+│   ├── data/
+│   │   └── links.json            # Single source of truth for profile & all 8 URLs
+│   └── profile.jpg               # Profile photo
+└── src/
+    ├── app/
+    │   ├── apple-icon.png        # iOS home screen icon
+    │   ├── globals.css           # Tailwind v4 theme, dot grid, 3D titles & animations
+    │   ├── icon.png              # Browser tab favicon
+    │   ├── layout.tsx            # Fonts, metadata, and no-flash theme init script
+    │   └── page.tsx              # Home page entry
+    ├── components/
+    │   ├── BentoLinkCard.tsx     # Platform-styled 3D social link cards
+    │   ├── LinktreePortfolio.tsx # Main portfolio layout & live JSON loader
+    │   ├── SocialIcons.tsx       # Custom SVG brand & theme icons
+    │   ├── ThemeToggle.tsx       # Dedicated Sun (Light) / Moon (Dark) switcher
+    │   └── Tilt3DCard.tsx        # Mouse & touch 3D perspective tilt wrapper
+    └── types/
+        └── portfolio.ts          # TypeScript types for links.json
+```
+
+## Customization
+
+### Edit Links, Name, or Bio
+Modify [`public/data/links.json`](public/data/links.json):
+
+```json
+{
+  "profile": {
+    "name": "Shivang Gupta",
+    "avatar": "/profile.jpg?v=4",
+    "bio": "Curious mind · Quiet hustle · Always evolving.",
+    "themeDefault": "light"
+  },
+  "links": [
+    {
+      "id": "instagram",
+      "platform": "instagram",
+      "label": "Instagram",
+      "tagline": "Snapshots, reels & life",
+      "url": "https://www.instagram.com/shivang17d/",
+      "badge": "Visuals",
+      "span": 1
+    }
+  ]
+}
+```
+
+### Replace Profile Photo
+Replace `public/profile.jpg` (or point `profile.avatar` in `public/data/links.json` to any image URL). To update the browser tab icon as well, replace `src/app/icon.png` and `src/app/apple-icon.png`.
 
 ## Getting Started
 
-First, run the development server:
-
 ```bash
+# Install dependencies
+npm install
+
+# Start development server
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+
+# Lint & typecheck
+npm run lint
+npx tsc --noEmit
+
+# Production build & start
+npm run build
+npm start
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
-
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
-
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Open [http://localhost:3000](http://localhost:3000) in your browser.

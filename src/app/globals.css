@@ -1,26 +1,184 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+@custom-variant dark (&:where(.dark, .dark *));
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-display: var(--font-bricolage), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-space-grotesk), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, monospace;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+:root {
+  color-scheme: light;
+}
+
+html.dark {
+  color-scheme: dark;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+::selection {
+  background-color: #1d1d1d;
+  color: #ffffff;
+}
+
+html.dark ::selection {
+  background-color: #ffffff;
+  color: #1d1d1d;
+}
+
+/* Simple subtle dot grid canvas */
+.bg-dot-grid {
+  background-image: radial-gradient(rgba(0, 0, 0, 0.12) 1.1px, transparent 1.1px);
+  background-size: 22px 22px;
+}
+
+html.dark .bg-dot-grid {
+  background-image: radial-gradient(rgba(255, 255, 255, 0.1) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+/* =========================================================
+   MODERN 3D SCULPTED TITLES (Identical geometry in Light & Dark)
+   ========================================================= */
+.title-3d-hero {
+  position: relative;
+  display: inline-block;
+  color: transparent;
+  background-image: linear-gradient(
+    180deg,
+    #111111 0%,
+    #1d1d1d 55%,
+    #3f3f46 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  letter-spacing: -0.03em;
+}
+
+.title-3d-hero::before {
+  content: attr(data-text);
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  color: transparent;
+  text-shadow:
+    0 1px 0 rgba(0, 0, 0, 0.24),
+    0 2px 0 rgba(0, 0, 0, 0.18),
+    0 3px 0 rgba(0, 0, 0, 0.13),
+    0 4px 0 rgba(0, 0, 0, 0.09),
+    0 12px 24px rgba(0, 0, 0, 0.16);
+  pointer-events: none;
+}
+
+html.dark .title-3d-hero {
+  background-image: linear-gradient(
+    180deg,
+    #ffffff 0%,
+    #f4f4f5 55%,
+    #a1a1aa 100%
+  );
+}
+
+html.dark .title-3d-hero::before {
+  text-shadow:
+    0 1px 0 rgba(0, 0, 0, 0.55),
+    0 2px 0 rgba(0, 0, 0, 0.5),
+    0 3px 0 rgba(0, 0, 0, 0.45),
+    0 4px 0 rgba(0, 0, 0, 0.4),
+    0 12px 24px rgba(0, 0, 0, 0.68);
+}
+
+/* Modern 3D embossed card titles (identical 3-step geometry in Light & Dark) */
+.title-3d-card {
+  position: relative;
+  display: inline-block;
+  color: #18181b;
+  text-shadow:
+    0 1px 0 rgba(0, 0, 0, 0.12),
+    0 2px 0 rgba(0, 0, 0, 0.08),
+    0 6px 14px rgba(0, 0, 0, 0.1);
+  letter-spacing: -0.02em;
+}
+
+html.dark .title-3d-card {
+  color: #fafafa;
+  text-shadow:
+    0 1px 0 rgba(0, 0, 0, 0.55),
+    0 2px 0 rgba(0, 0, 0, 0.45),
+    0 6px 14px rgba(0, 0, 0, 0.6);
+}
+
+.title-3d-card-cta {
+  position: relative;
+  display: inline-block;
+  color: #ffffff;
+  text-shadow:
+    0 1px 0 rgba(0, 0, 0, 0.45),
+    0 2px 0 rgba(0, 0, 0, 0.35),
+    0 6px 14px rgba(0, 0, 0, 0.45);
+  letter-spacing: -0.02em;
+}
+
+html.dark .title-3d-card-cta {
+  color: #1d1d1d;
+  text-shadow:
+    0 1px 0 rgba(0, 0, 0, 0.12),
+    0 2px 0 rgba(0, 0, 0, 0.08),
+    0 6px 14px rgba(0, 0, 0, 0.1);
+}
+
+/* Staggered card entrance */
+@keyframes card-in {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.animate-card-in {
+  animation: card-in 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Spotify live equalizer bars */
+@keyframes eq-bounce {
+  0%,
+  100% {
+    height: 30%;
+  }
+  50% {
+    height: 100%;
+  }
+}
+
+.eq-bar {
+  animation: eq-bounce 1s ease-in-out infinite;
+}
+
+.eq-bar-1 {
+  animation-delay: 0s;
+}
+
+.eq-bar-2 {
+  animation-delay: 0.22s;
+}
+
+.eq-bar-3 {
+  animation-delay: 0.45s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-card-in,
+  .eq-bar {
+    animation: none;
+  }
 }

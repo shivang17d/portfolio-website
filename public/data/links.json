@@ -1,0 +1,82 @@
+{
+  "profile": {
+    "name": "Shivang Gupta",
+    "avatar": "/profile.jpg?v=4",
+    "bio": "Curious mind · Quiet hustle · Always evolving",
+    "themeDefault": "light"
+  },
+  "links": [
+    {
+      "id": "instagram",
+      "platform": "instagram",
+      "label": "Instagram",
+      "tagline": "Snapshots, reels & life",
+      "url": "https://www.instagram.com/shivang17d/",
+      "badge": "Visuals",
+      "span": 1
+    },
+    {
+      "id": "youtube",
+      "platform": "youtube",
+      "label": "YouTube",
+      "tagline": "Videos & deep dives",
+      "url": "https://www.youtube.com/@shivang17d",
+      "badge": "Watch",
+      "span": 1
+    },
+    {
+      "id": "x",
+      "platform": "x",
+      "label": "X",
+      "tagline": "Hot takes & build logs",
+      "url": "https://x.com/shivang17d",
+      "badge": "Thoughts",
+      "span": 1
+    },
+    {
+      "id": "linkedin",
+      "platform": "linkedin",
+      "label": "LinkedIn",
+      "tagline": "Work & career story",
+      "url": "https://www.linkedin.com/in/shivang17d/",
+      "badge": "Connect",
+      "span": 1
+    },
+    {
+      "id": "spotify",
+      "platform": "spotify",
+      "label": "Spotify",
+      "tagline": "My daily rotation & favorite playlists",
+      "url": "https://open.spotify.com/user/31rhzfzxajapkb6sjw6emhmqtmky?si=89fb50dc3ec1442b",
+      "badge": "On Repeat",
+      "span": 2
+    },
+    {
+      "id": "github",
+      "platform": "github",
+      "label": "GitHub",
+      "tagline": "Repos, hacks & OSS",
+      "url": "https://github.com/shivang17d",
+      "badge": "Code",
+      "span": 1
+    },
+    {
+      "id": "whatsapp",
+      "platform": "whatsapp",
+      "label": "WhatsApp",
+      "tagline": "Say hi directly",
+      "url": "https://wa.me/917666463527",
+      "badge": "Ping",
+      "span": 1
+    },
+    {
+      "id": "message-me",
+      "platform": "message",
+      "label": "Message Me",
+      "tagline": "Got an idea or collab? Slide into my inbox",
+      "url": "mailto:shivang17d@gmail.com?subject=Hey%20Shivang!",
+      "badge": "DM / Email",
+      "span": 2
+    }
+  ]
+}
