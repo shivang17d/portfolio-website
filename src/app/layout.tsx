@@ -51,6 +51,8 @@ const themeInitScript = `
     var isDark = stored ? stored === 'dark' : defaultTheme === 'dark';
     document.documentElement.classList.toggle('dark', isDark);
     document.documentElement.style.colorScheme = isDark ? 'dark' : 'light';
+    var meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.setAttribute('content', isDark ? '#1d1d1d' : '#f6f6f6');
   } catch (e) {
     document.documentElement.classList.remove('dark');
     document.documentElement.style.colorScheme = 'light';
@@ -70,6 +72,7 @@ export default function RootLayout({
       className={`${bricolage.variable} ${spaceGrotesk.variable} ${jetbrainsMono.variable} h-full antialiased`}
     >
       <head>
+        <meta name="theme-color" content="#f6f6f6" />
         <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
       </head>
       <body className="min-h-full flex flex-col">{children}</body>

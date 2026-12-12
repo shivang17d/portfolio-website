@@ -36,6 +36,10 @@ export function ThemeToggle() {
     const nextDark = next === "dark";
     document.documentElement.classList.toggle("dark", nextDark);
     document.documentElement.style.colorScheme = next;
+    const meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) {
+      meta.setAttribute("content", nextDark ? "#1d1d1d" : "#f6f6f6");
+    }
     try {
       localStorage.setItem("portfolio-theme", next);
     } catch {

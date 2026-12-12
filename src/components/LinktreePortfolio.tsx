@@ -63,13 +63,7 @@ export function LinktreePortfolio({
   );
 
   return (
-    <div className="relative min-h-screen w-full overflow-x-hidden bg-[#f6f6f6] text-zinc-900 transition-colors duration-300 dark:bg-[#1d1d1d] dark:text-zinc-50">
-      {/* Simple subtle dot grid background */}
-      <div
-        className="bg-dot-grid pointer-events-none fixed inset-0 z-0 opacity-60 dark:opacity-25"
-        aria-hidden="true"
-      />
-
+    <div className="relative min-h-screen w-full overflow-x-hidden text-zinc-900 transition-colors duration-300 dark:text-zinc-50">
       {/* Centered mobile-first Linktree container */}
       <main className="relative z-10 mx-auto flex min-h-screen w-full max-w-[580px] flex-col px-4 pb-16 pt-6 sm:px-6 sm:pt-9">
         {/* Top utility bar */}

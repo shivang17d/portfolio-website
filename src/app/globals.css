@@ -10,13 +10,20 @@
 
 :root {
   color-scheme: light;
+  background-color: #f6f6f6;
+  background-image: radial-gradient(rgba(0, 0, 0, 0.08) 1.1px, transparent 1.1px);
+  background-size: 22px 22px;
 }
 
 html.dark {
   color-scheme: dark;
+  background-color: #1d1d1d;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+  background-size: 24px 24px;
 }
 
 body {
+  background-color: transparent;
   font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
@@ -30,17 +37,6 @@ body {
 html.dark ::selection {
   background-color: #ffffff;
   color: #1d1d1d;
-}
-
-/* Simple subtle dot grid canvas */
-.bg-dot-grid {
-  background-image: radial-gradient(rgba(0, 0, 0, 0.12) 1.1px, transparent 1.1px);
-  background-size: 22px 22px;
-}
-
-html.dark .bg-dot-grid {
-  background-image: radial-gradient(rgba(255, 255, 255, 0.1) 1px, transparent 1px);
-  background-size: 24px 24px;
 }
 
 /* =========================================================
