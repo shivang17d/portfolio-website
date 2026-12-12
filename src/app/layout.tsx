@@ -73,6 +73,12 @@ export default function RootLayout({
     >
       <head>
         <meta name="theme-color" content="#f6f6f6" />
+        <link
+          rel="preload"
+          as="image"
+          href={linksJson.profile.avatar}
+          fetchPriority="high"
+        />
         <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
       </head>
       <body className="min-h-full flex flex-col">{children}</body>

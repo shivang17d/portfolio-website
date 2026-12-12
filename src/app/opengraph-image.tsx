@@ -58,9 +58,9 @@ export default async function OpenGraphImage() {
               borderRadius: "52% 48% 50% 50% / 38% 38% 62% 62%",
               overflow: "hidden",
               display: "flex",
-              boxShadow: "0 20px 38px rgba(104, 87, 235, 0.34)",
+              boxShadow: "0 20px 38px rgba(0, 0, 0, 0.2)",
               marginBottom: 28,
-              backgroundColor: "#6857EB",
+              backgroundColor: "#e4e4e7",
             }}
           >
             <img

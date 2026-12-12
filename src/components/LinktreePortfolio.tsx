@@ -82,7 +82,7 @@ export function LinktreePortfolio({
             {/* Exact organic rounded guitar-pick blob profile photo (200x186 aspect) */}
             <div
               style={{ transform: "translateZ(42px)" }}
-              className="group/avatar relative mx-auto mb-5 w-36 aspect-[200/186] drop-shadow-[0_16px_28px_rgba(104,87,235,0.3)] transition-transform duration-500 ease-out hover:scale-[1.04] sm:w-40 dark:drop-shadow-[0_16px_28px_rgba(104,87,235,0.38)]"
+              className="group/avatar relative mx-auto mb-5 w-36 aspect-[200/186] drop-shadow-[0_16px_28px_rgba(0,0,0,0.18)] transition-transform duration-500 ease-out hover:scale-[1.04] sm:w-40 dark:drop-shadow-[0_16px_28px_rgba(0,0,0,0.55)]"
             >
               <div
                 style={{
@@ -93,14 +93,15 @@ export function LinktreePortfolio({
                   maskRepeat: "no-repeat",
                   WebkitMaskRepeat: "no-repeat",
                 }}
-                className="h-full w-full overflow-hidden bg-[#6857EB]"
+                className="h-full w-full overflow-hidden bg-zinc-200 dark:bg-zinc-800"
               >
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
                   src={data.profile.avatar}
                   alt={data.profile.name}
                   loading="eager"
-                  decoding="async"
+                  fetchPriority="high"
+                  decoding="sync"
                   className="h-full w-full object-cover object-bottom"
                 />
               </div>
