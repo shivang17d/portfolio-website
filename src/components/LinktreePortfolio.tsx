@@ -18,8 +18,14 @@ const ALLOWED_PLATFORMS: ReadonlySet<SocialPlatform> = new Set([
   "message",
 ]);
 
-const PROFILE_BLOB_PATH =
-  "M 99.8 0.4 C 112.1 0.6, 124.4 1.5, 136.6 4.9 C 148.8 8.3, 163.0 12.8, 172.8 20.8 C 182.6 28.8, 191.4 41.1, 195.4 53.1 C 199.4 65.1, 198.7 80.1, 196.9 92.6 C 195.2 105.1, 190.5 117.7, 184.9 128.3 C 179.3 138.9, 171.8 148.4, 163.4 156.4 C 155.0 164.4, 145.1 171.7, 134.5 176.3 C 123.9 180.9, 111.3 184.2, 100.0 183.9 C 88.7 183.6, 76.5 179.8, 66.5 174.6 C 56.5 169.4, 48.1 161.0, 40.3 152.9 C 32.5 144.8, 25.6 136.2, 19.8 126.1 C 14.0 116.0, 8.1 104.7, 5.2 92.4 C 2.3 80.1, -0.9 64.4, 2.4 52.1 C 5.7 39.8, 14.8 26.5, 24.8 18.4 C 34.8 10.3, 50.1 6.5, 62.6 3.5 C 75.1 0.5, 87.5 0.2, 99.8 0.4 Z";
+const PROFILE_BLOB_SVG =
+  `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 186">` +
+  `<path fill="black" d="M 99.8 0.4 C 112.1 0.6, 124.4 1.5, 136.6 4.9 C 148.8 8.3, 163.0 12.8, 172.8 20.8 C 182.6 28.8, 191.4 41.1, 195.4 53.1 C 199.4 65.1, 198.7 80.1, 196.9 92.6 C 195.2 105.1, 190.5 117.7, 184.9 128.3 C 179.3 138.9, 171.8 148.4, 163.4 156.4 C 155.0 164.4, 145.1 171.7, 134.5 176.3 C 123.9 180.9, 111.3 184.2, 100.0 183.9 C 88.7 183.6, 76.5 179.8, 66.5 174.6 C 56.5 169.4, 48.1 161.0, 40.3 152.9 C 32.5 144.8, 25.6 136.2, 19.8 126.1 C 14.0 116.0, 8.1 104.7, 5.2 92.4 C 2.3 80.1, -0.9 64.4, 2.4 52.1 C 5.7 39.8, 14.8 26.5, 24.8 18.4 C 34.8 10.3, 50.1 6.5, 62.6 3.5 C 75.1 0.5, 87.5 0.2, 99.8 0.4 Z"/>` +
+  `</svg>`;
+
+const PROFILE_BLOB_MASK = `url("data:image/svg+xml,${encodeURIComponent(
+  PROFILE_BLOB_SVG
+)}")`;
 
 export function LinktreePortfolio({
   initialData,
@@ -82,35 +88,28 @@ export function LinktreePortfolio({
             {/* Exact organic rounded guitar-pick blob profile photo (200x186 aspect) */}
             <div
               style={{ transform: "translateZ(42px)" }}
-              className="group/avatar relative mx-auto mb-5 w-36 aspect-[200/186] sm:w-40"
+              className="group/avatar relative mx-auto mb-5 w-36 aspect-[200/186] drop-shadow-[0_16px_28px_rgba(104,87,235,0.3)] transition-transform duration-500 ease-out hover:scale-[1.04] sm:w-40 dark:drop-shadow-[0_16px_28px_rgba(104,87,235,0.38)]"
             >
-              <svg
-                viewBox="0 0 200 186"
-                role="img"
-                aria-label={data.profile.name}
-                className="h-full w-full overflow-visible drop-shadow-[0_16px_28px_rgba(104,87,235,0.3)] transition-transform duration-500 ease-out group-hover/avatar:scale-[1.04] dark:drop-shadow-[0_16px_28px_rgba(104,87,235,0.38)]"
+              <div
+                style={{
+                  maskImage: PROFILE_BLOB_MASK,
+                  WebkitMaskImage: PROFILE_BLOB_MASK,
+                  maskSize: "100% 100%",
+                  WebkitMaskSize: "100% 100%",
+                  maskRepeat: "no-repeat",
+                  WebkitMaskRepeat: "no-repeat",
+                }}
+                className="h-full w-full overflow-hidden bg-[#6857EB]"
               >
-                <defs>
-                  <clipPath id="profile-blob-clip">
-                    <path d={PROFILE_BLOB_PATH} />
-                  </clipPath>
-                </defs>
-
-                {/* Solid violet blob backdrop (shines behind transparent portrait PNGs) */}
-                <path d={PROFILE_BLOB_PATH} fill="#6857EB" />
-
-                {/* Clipped profile photo */}
-                <g clipPath="url(#profile-blob-clip)">
-                  <image
-                    href={data.profile.avatar}
-                    x="0"
-                    y="0"
-                    width="200"
-                    height="186"
-                    preserveAspectRatio="xMidYMax slice"
-                  />
-                </g>
-              </svg>
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src={data.profile.avatar}
+                  alt={data.profile.name}
+                  loading="eager"
+                  decoding="async"
+                  className="h-full w-full object-cover object-bottom"
+                />
+              </div>
             </div>
 
             {/* Modern 3D Sculpted Hero Title */}
