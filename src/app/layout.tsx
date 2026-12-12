@@ -26,8 +26,21 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://shivanggupta.vercel.app"),
   title: linksJson.profile.name,
   description: linksJson.profile.bio,
+  openGraph: {
+    title: linksJson.profile.name,
+    description: linksJson.profile.bio,
+    url: "https://shivanggupta.vercel.app",
+    siteName: linksJson.profile.name,
+    type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: linksJson.profile.name,
+    description: linksJson.profile.bio,
+  },
 };
 
 const themeInitScript = `
