@@ -8,14 +8,22 @@
   --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, monospace;
 }
 
-:root {
-  color-scheme: light;
+html,
+body {
+  min-height: 100%;
+  min-height: 100dvh;
+  overscroll-behavior-y: none;
   background-color: #f6f6f6;
   background-image: radial-gradient(rgba(0, 0, 0, 0.08) 1.1px, transparent 1.1px);
   background-size: 22px 22px;
 }
 
-html.dark {
+:root {
+  color-scheme: light;
+}
+
+html.dark,
+html.dark body {
   color-scheme: dark;
   background-color: #1d1d1d;
   background-image: radial-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px);
@@ -23,7 +31,6 @@ html.dark {
 }
 
 body {
-  background-color: transparent;
   font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
