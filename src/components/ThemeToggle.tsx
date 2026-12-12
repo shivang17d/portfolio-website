@@ -57,14 +57,10 @@ export function ThemeToggle() {
       <button
         type="button"
         onClick={() => setTheme("light")}
-        aria-pressed={!mounted || !isDark}
+        aria-pressed={mounted ? !isDark : undefined}
         aria-label="Light mode"
         title="Light mode"
-        className={`flex h-8 w-8 touch-manipulation items-center justify-center rounded-full transition-all duration-200 active:scale-90 [-webkit-tap-highlight-color:transparent] cursor-pointer ${
-          !mounted || !isDark
-            ? "bg-gradient-to-tr from-amber-400 to-yellow-300 text-white shadow-[0_4px_12px_-2px_rgba(245,158,11,0.6)]"
-            : "text-amber-400/70 hover:text-amber-300"
-        }`}
+        className="flex h-8 w-8 touch-manipulation items-center justify-center rounded-full bg-gradient-to-tr from-amber-400 to-yellow-300 text-white shadow-[0_4px_12px_-2px_rgba(245,158,11,0.6)] transition-all duration-200 active:scale-90 dark:bg-none dark:bg-transparent dark:text-amber-400/70 dark:shadow-none dark:hover:text-amber-300 [-webkit-tap-highlight-color:transparent] cursor-pointer"
       >
         <SunIcon className="h-4 w-4" />
       </button>
@@ -72,14 +68,10 @@ export function ThemeToggle() {
       <button
         type="button"
         onClick={() => setTheme("dark")}
-        aria-pressed={mounted && isDark}
+        aria-pressed={mounted ? isDark : undefined}
         aria-label="Dark mode"
         title="Dark mode"
-        className={`flex h-8 w-8 touch-manipulation items-center justify-center rounded-full transition-all duration-200 active:scale-90 [-webkit-tap-highlight-color:transparent] cursor-pointer ${
-          mounted && isDark
-            ? "bg-gradient-to-tr from-indigo-500 to-sky-400 text-white shadow-[0_4px_12px_-2px_rgba(99,102,241,0.6)]"
-            : "text-indigo-500/70 hover:text-indigo-600"
-        }`}
+        className="flex h-8 w-8 touch-manipulation items-center justify-center rounded-full text-indigo-500/70 transition-all duration-200 hover:text-indigo-600 active:scale-90 dark:bg-gradient-to-tr dark:from-indigo-500 dark:to-sky-400 dark:text-white dark:shadow-[0_4px_12px_-2px_rgba(99,102,241,0.6)] dark:hover:text-white [-webkit-tap-highlight-color:transparent] cursor-pointer"
       >
         <MoonIcon className="h-4 w-4" />
       </button>
