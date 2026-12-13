@@ -130,10 +130,10 @@ export function BentoLinkCard({
           />
         </div>
 
-        {/* Top row: 3D Icon + Wide Title/Badge */}
+        {/* Top row: 3D Icon + Wide Title/Badge (or Top-Right Badge on square cards) */}
         <div
           style={{ transform: "translateZ(30px)" }}
-          className="relative z-10 flex items-start gap-2"
+          className="relative z-10 flex items-start justify-between gap-2"
         >
           <div className="flex items-center gap-3.5">
             <div
@@ -182,6 +182,14 @@ export function BentoLinkCard({
               </div>
             )}
           </div>
+
+          {!isWide && item.badge && (
+            <span
+              className={`inline-flex shrink-0 items-center rounded-full px-2 py-0.5 font-mono text-[9.5px] font-semibold uppercase tracking-wider ${style.badgeStyle}`}
+            >
+              {item.badge}
+            </span>
+          )}
         </div>
 
         {/* Bottom section (lifted in 3D Z-space) */}
@@ -205,18 +213,9 @@ export function BentoLinkCard({
             style={{ transform: "translateZ(24px)" }}
             className="relative z-10 mt-5 space-y-1"
           >
-            <div className="flex items-center justify-between gap-2">
-              <h2 className="title-3d-card font-display text-base font-extrabold sm:text-[18px]">
-                {item.label}
-              </h2>
-              {item.badge && (
-                <span
-                  className={`hidden rounded-full px-2 py-0.5 font-mono text-[9.5px] font-semibold uppercase tracking-wider sm:inline-block ${style.badgeStyle}`}
-                >
-                  {item.badge}
-                </span>
-              )}
-            </div>
+            <h2 className="title-3d-card font-display text-base font-extrabold sm:text-[18px]">
+              {item.label}
+            </h2>
             <p className="line-clamp-1 text-xs text-zinc-600 dark:text-zinc-300/80">
               {item.tagline}
             </p>
